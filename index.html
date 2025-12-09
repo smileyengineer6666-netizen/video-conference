@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConnectHub - Real-Time Communication</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Auth Section -->
+    <div id="auth-section" class="section active">
+      <div class="auth-card">
+        <div class="logo">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" fill="url(#gradient1)" />
+            <path d="M18 24L22 28L30 20" stroke="white" stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="gradient1" x1="4" y1="4" x2="44" y2="44">
+                <stop offset="0%" stop-color="#667eea" />
+                <stop offset="100%" stop-color="#764ba2" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1>ConnectHub</h1>
+        </div>
+        <p class="subtitle">Real-time video conferencing & collaboration</p>
+
+        <!-- Login Form -->
+        <div id="login-form" class="form-container">
+          <h2>Welcome Back</h2>
+          <form id="loginForm">
+            <div class="input-group">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" required placeholder="your@email.com">
+            </div>
+            <div class="input-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary">Sign In</button>
+          </form>
+          <p class="form-switch">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signup-form" class="form-container hidden">
+          <h2>Create Account</h2>
+          <form id="signupForm">
+            <div class="input-group">
+              <label for="signup-name">Display Name</label>
+              <input type="text" id="signup-name" required placeholder="Your Name">
+            </div>
+            <div class="input-group">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" required placeholder="your@email.com">
+            </div>
+            <div class="input-group">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" required placeholder="••••••••" minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+          </form>
+          <p class="form-switch">Already have an account? <a href="#" id="show-login">Sign in</a></p>
+        </div>
+
+        <div id="auth-error" class="error-message hidden"></div>
+      </div>
+    </div>
+
+    <!-- Lobby Section -->
+    <div id="lobby-section" class="section">
+      <div class="lobby-container">
+        <div class="lobby-header">
+          <div class="logo-small">
+            <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="20" fill="url(#gradient2)" />
+              <path d="M18 24L22 28L30 20" stroke="white" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <defs>
+                <linearGradient id="gradient2" x1="4" y1="4" x2="44" y2="44">
+                  <stop offset="0%" stop-color="#667eea" />
+                  <stop offset="100%" stop-color="#764ba2" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>ConnectHub</span>
+          </div>
+          <div class="user-menu">
+            <span id="user-display-name"></span>
+            <button id="logout-btn" class="btn btn-secondary">Logout</button>
+          </div>
+        </div>
+
+        <div class="lobby-content">
+          <div class="lobby-card">
+            <h2>Start a Meeting</h2>
+            <p>Create a new room or join an existing one</p>
+
+            <div class="room-actions">
+              <div class="action-card">
+                <h3>Create New Room</h3>
+                <button id="create-room-btn" class="btn btn-primary btn-large">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  New Meeting
+                </button>
+              </div>
+
+              <div class="action-card">
+                <h3>Join Existing Room</h3>
+                <div class="join-room-form">
+                  <input type="text" id="room-id-input" placeholder="Enter room code" />
+                  <button id="join-room-btn" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    Join
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lobby-footer" style="text-align: center; margin-top: 2rem; color: var(--text-secondary);">
+        <p>Need help? <a href="#" id="contact-us-btn" style="color: var(--primary);">Contact Us</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contact-modal" class="modal hidden"
+    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000;">
+    <div class="modal-content"
+      style="background: var(--bg-secondary); padding: 2rem; border-radius: 1rem; width: 90%; max-width: 400px; position: relative;">
+      <button id="close-contact"
+        style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.5rem;">&times;</button>
+      <h2 style="margin-bottom: 1rem;">Contact Us</h2>
+      <p style="margin-bottom: 1rem; color: var(--text-secondary);">For support or inquiries, please reach out to us:
+      </p>
+      <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: 0.5rem;">
+        <p><strong>Email:</strong> support@connecthub.com</p>
+        <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

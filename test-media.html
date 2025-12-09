@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Camera/Mic Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #202124;
+            color: #95cf8d;
+        }
+
+        video {
+            width: 640px;
+            height: 480px;
+            background: #000;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 24px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #1a73e8;
+            color: rgb(186, 122, 122);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1557b0;
+        }
+
+        #status {
+            margin: 20px 0;
+            padding: 15px;
+            background: #292a2d;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Camera & Microphone Test</h1>
+    <div id="status">Click "Start Camera" to test permissions</div>
+    <button id="startBtn">Start Camera & Mic</button>
+    <button id="stopBtn" disabled>Stop</button>
+    <br><br>
+    <video id="video" autoplay muted></video>
+
+    <script>
+        const video = document.getElementById('video');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const status = document.getElementById('status');
+        let stream = null;
+
+        startBtn.addEventListener('click', async () => {
+            try {
+                status.textContent = 'Requesting camera and microphone permissions...';
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: 1280, height: 720 },
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true
+                    }
+                });
+
+                video.srcObject = stream;
+                status.textContent = '✅ SUCCESS! Camera and microphone are working!';
+                status.style.background = '#1e4620';
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+
+                console.log('Stream tracks:', stream.getTracks());
+            } catch (error) {
+                status.textContent = `❌ ERROR: ${error.message}`;
+                status.style.background = '#4a1a1a';
+                console.error('Error:', error);
+            }
+        });
+
+        stopBtn.addEventListener('click', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+                status.textContent = 'Stopped. Click "Start Camera" to test again.';
+                status.style.background = '#292a2d';
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }
+        });
+    </script>
+</body>
+
+</html>

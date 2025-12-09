@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room - ConnectHub</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/room.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="room-page">
+  <div class="room-container">
+    <!-- Header -->
+    <div class="room-header">
+      <div class="room-info">
+        <span class="room-id">Room: <span id="current-room-id"></span></span>
+        <button id="copy-room-id" class="btn-icon" title="Copy room ID">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke-width="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+      <button id="help-btn" class="btn btn-secondary" style="margin-right: 10px;">Help</button>
+      <button id="leave-room-btn" class="btn btn-danger">Leave Room</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="room-content">
+      <!-- Video Grid -->
+      <div class="video-section">
+        <div id="video-grid" class="video-grid"></div>
+
+        <!-- Controls -->
+        <div class="controls-panel">
+          <button id="toggle-audio" class="control-btn" title="Mute/Unmute">
+            <svg class="icon-mic-on" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+              <path
+                d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+            </svg>
+            <svg class="icon-mic-off hidden" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="m19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z" />
+            </svg>
+          </button>
+
+          <button id="toggle-video" class="control-btn" title="Turn Camera On/Off">
+            <svg class="icon-video-on" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+            </svg>
+            <svg class="icon-video-off hidden" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M21 6.5l-4 4V7c0-.55-.45-1-1-1H9.82L21 17.18V6.5zM3.27 2L2 3.27 4.73 6H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.21 0 .39-.08.54-.18L19.73 21 21 19.73 3.27 2z" />
+            </svg>
+          </button>
+
+          <button id="screen-share-btn" class="control-btn" title="Share Screen">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.11-.9-2-2-2H4c-1.11 0-2 .89-2 2v10c0 1.1.89 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z" />
+            </svg>
+          </button>
+
+          <button id="toggle-chat" class="control-btn" title="Toggle Chat">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+            </svg>
+          </button>
+
+          <button id="toggle-whiteboard" class="control-btn" title="Toggle Whiteboard">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+            </svg>
+          </button>
+
+          <button id="toggle-files" class="control-btn" title="Toggle File Sharing">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Side Panels -->
+      <div id="side-panel" class="side-panel hidden">
+        <!-- Chat Panel -->
+        <div id="chat-panel" class="panel-content hidden">
+          <div class="panel-header">
+            <h3>Chat</h3>
+            <button class="close-panel">×</button>
+          </div>
+          <div id="chat-messages" class="chat-messages"></div>
+          <div class="chat-input-container">
+            <div id="emoji-picker" class="emoji-picker hidden"></div>
+            <div class="chat-input">
+              <button id="emoji-btn" class="btn-icon" title="Add Emoji">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                  <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                  <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                </svg>
+              </button>
+              <input type="text" id="chat-input-field" placeholder="Type a message..." />
+              <button id="send-message-btn" class="btn btn-primary">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Whiteboard Panel -->
+        <div id="whiteboard-panel" class="panel-content hidden">
+          <div class="panel-header">
+            <h3>Whiteboard</h3>
+            <button class="close-panel">×</button>
+          </div>
+          <div class="whiteboard-tools">
+            <button id="tool-pen" class="tool-btn active" data-tool="pen">Pen</button>
+            <button id="tool-eraser" class="tool-btn" data-tool="eraser">Eraser</button>
+            <input type="color" id="color-picker" value="#667eea" title="Color">
+            <input type="range" id="brush-size" min="1" max="20" value="3" title="Brush Size">
+            <button id="clear-canvas" class="btn btn-secondary">Clear</button>
+          </div>
+          <canvas id="whiteboard-canvas"></canvas>
+        </div>
+
+        <!-- Files Panel -->
+        <div id="files-panel" class="panel-content hidden">
+          <div class="panel-header">
+            <h3>File Sharing</h3>
+            <button class="close-panel">×</button>
+          </div>
+          <div class="file-upload">
+            <input type="file" id="file-input" hidden />
+            <button id="upload-file-btn" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-width="2"
+                  stroke-linecap="round" />
+              </svg>
+              Upload File
+            </button>
+          </div>
+          <div id="file-list" class="file-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Participants List (Optional) -->
+    <div id="participants-list" class="participants-list hidden">
+      <h4>Participants (<span id="participant-count">0</span>)</h4>
+      <div id="participants-container"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+  <!-- Socket.io Client -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- SimplePeer for WebRTC -->
+  <script src="https://unpkg.com/simple-peer@9.11.1/simplepeer.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/encryption.js"></script>
+  <script src="js/webrtc.js"></script>
+  <script src="js/signaling.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/whiteboard.js"></script>
+  <script src="js/fileShare.js"></script>
+  <script src="js/room.js"></script>
+</body>
+
+</html>
